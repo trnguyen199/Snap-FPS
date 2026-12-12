@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="MIT"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+logoFile="assets/snapfps/icon.png"
+authors="SnapFPS"
+description='''Smart Frustum & Raycast Occlusion Culling, Far Animation Throttling, Adaptive Particle Limiter, Sound Deduplicator, Biome/Light Cache, Sign/Nametag Text Culling, Memory Cleanup, Color-Coded FPS HUD, and Mod Compatibility Guard.'''
+
+[[dependencies.${mod_id}]]
+modId="forge"
+mandatory=true
+versionRange="${forge_version_range}"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.${mod_id}]]
+modId="minecraft"
+mandatory=true
+versionRange="${minecraft_version_range}"
+ordering="NONE"
+side="BOTH"

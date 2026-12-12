@@ -1,0 +1,93 @@
+package com.snapfps;
+
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.snapfps.client.gui.ConfigScreenFactory;
+import com.snapfps.client.gui.SnapFpsHud;
+import com.snapfps.compat.ModCompatDetector;
+import com.snapfps.core.ModCompatState;
+import com.snapfps.core.SnapFpsConfig;
+import com.snapfps.core.SnapFpsPreset;
+import com.snapfps.core.SnapFpsRuntime;
+import com.snapfps.core.SnapFpsStats;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.command.v1.ClientCommandManager;
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.text.LiteralText;
+import net.minecraft.text.TranslatableText;
+
+/**
+ * Client entrypoint for SnapFPS (1.18.2): runs Mod Compatibility Guard detection, registers
+ * the top-right FPS HUD, and registers /snapfps client commands.
+ */
+public class SnapFpsClient implements ClientModInitializer {
+
+    @Override
+    public void onInitializeClient() {
+        ModCompatDetector.detectAndLog();
+        HudRenderCallback.EVENT.register(SnapFpsHud::render);
+
+        ClientCommandManager.DISPATCHER.register(ClientCommandManager.literal("snapfps")
+                .then(ClientCommandManager.literal("hud")
+                        .executes(ctx -> {
+                            SnapFpsConfig cfg = SnapFpsConfig.get();
+                            cfg.showFpsHud = !cfg.showFpsHud;
+                            SnapFpsConfig.save();
+                            ctx.getSource().sendFeedback(new TranslatableText(
+                                    cfg.showFpsHud ? "command.snapfps.hud_on" : "command.snapfps.hud_off"));
+                            return 1;
+                        }))
+                .then(ClientCommandManager.literal("preset")
+                        .then(ClientCommandManager.argument("name", StringArgumentType.word())
+                                .suggests((ctx, builder) -> {
+                                    builder.suggest("safe");
+                                    builder.suggest("balanced");
+                                    builder.suggest("potato");
+                                    return builder.buildFuture();
+                                })
+                                .executes(ctx -> {
+                                    String raw = StringArgumentType.getString(ctx, "name");
+                                    SnapFpsPreset preset = SnapFpsPreset.fromId(raw);
+                                    SnapFpsConfig.get().applyPreset(preset);
+                                    SnapFpsConfig.save();
+                                    ctx.getSource().sendFeedback(new TranslatableText(
+                                            "command.snapfps.preset_applied", preset.id()));
+                                    return 1;
+                                })))
+                .then(ClientCommandManager.literal("stats")
+                        .executes(ctx -> {
+                            SnapFpsStats s = SnapFpsStats.get();
+                            int fps = SnapFpsRuntime.get().fpsTracker.getAverageFps();
+                            ctx.getSource().sendFeedback(new LiteralText(String.format(
+                                    "[SnapFPS] Preset=%s | 1sAvgFPS=%d | Compat=[%s] | CulledBE=%d OccBE=%d | CulledEnt=%d OccEnt=%d | AnimThrottle=%d | DropParticles=%d | DedupSound=%d | BiomeHits=%d LightHits=%d | PushSkip=%d | TextCull=%d | Cleanups=%d",
+                                    SnapFpsConfig.get().preset.id(),
+                                    fps,
+                                    ModCompatState.get().summaryLine(),
+                                    s.culledBlockEntities.get(),
+                                    s.occludedBlockEntities.get(),
+                                    s.culledStaticEntities.get(),
+                                    s.occludedEntities.get(),
+                                    s.throttledAnimations.get(),
+                                    s.droppedParticles.get(),
+                                    s.deduplicatedSounds.get(),
+                                    s.biomeCacheHits.get(),
+                                    s.lightCacheHits.get(),
+                                    s.skippedClientPushChecks.get(),
+                                    s.culledSignTexts.get() + s.culledNametags.get(),
+                                    s.cleanupEvents.get())));
+                            return 1;
+                        }))
+                .then(ClientCommandManager.literal("cleanup")
+                        .executes(ctx -> {
+                            SnapFpsRuntime.get().memoryCleanup.runManualCleanup(SnapFpsConfig.get());
+                            ctx.getSource().sendFeedback(new TranslatableText("command.snapfps.cleanup_done"));
+                            return 1;
+                        }))
+                .then(ClientCommandManager.literal("config")
+                        .executes(ctx -> {
+                            MinecraftClient mc = MinecraftClient.getInstance();
+                            mc.send(() -> mc.openScreen(ConfigScreenFactory.create(mc.currentScreen)));
+                            return 1;
+                        })));
+    }
+}

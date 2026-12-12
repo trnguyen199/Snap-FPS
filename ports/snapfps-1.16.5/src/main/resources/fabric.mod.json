@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "snapfps",
+  "version": "${version}",
+  "name": "SnapFPS",
+  "description": "Smart Frustum & Raycast Occlusion Culling, Far Animation Throttling, Adaptive Particle Limiter, Sound Deduplicator, Biome/Light Cache, Sign/Nametag Text Culling, Memory Cleanup, and Mod Compatibility Guard.",
+  "authors": [
+    "SnapFPS"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/snapfps/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.snapfps.SnapFpsMod"
+    ],
+    "client": [
+      "com.snapfps.SnapFpsClient"
+    ],
+    "modmenu": [
+      "com.snapfps.compat.SnapFpsModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "snapfps.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "${minecraft_dependency}",
+    "java": ">=${java_version}",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "cloth-config": "*",
+    "modmenu": "*"
+  }
+}

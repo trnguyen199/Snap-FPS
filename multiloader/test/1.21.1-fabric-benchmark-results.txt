@@ -1,0 +1,18 @@
+[NORMAL] Vanilla (No Opt) | Frames=1557 | Avg=389.6 FPS (2.57 ms) | 1%Low=88.3 FPS | CulledBE=0 OccBE=0 OccEnt=0 AnimThr=0 DropPart=0 BiomeHits=0 LightHits=0 TextCull=0
+[NORMAL] SnapFPS Balanced | Frames=1541 | Avg=380.9 FPS (2.63 ms) | 1%Low=83.3 FPS | CulledBE=0 OccBE=0 OccEnt=0 AnimThr=4580 DropPart=0 BiomeHits=17895 LightHits=165091 TextCull=0
+[NORMAL] Vanilla (No Opt) | Frames=1550 | Avg=387.8 FPS (2.58 ms) | 1%Low=91.7 FPS | CulledBE=0 OccBE=0 OccEnt=0 AnimThr=0 DropPart=0 BiomeHits=0 LightHits=0 TextCull=0
+[NORMAL] SnapFPS Balanced | Frames=1961 | Avg=484.6 FPS (2.06 ms) | 1%Low=160.6 FPS | CulledBE=0 OccBE=0 OccEnt=0 AnimThr=5162 DropPart=0 BiomeHits=0 LightHits=218241 TextCull=0
+[STRESS] Vanilla (No Opt) | Frames= 501 | Avg=123.9 FPS (8.07 ms) | 1%Low=62.1 FPS | CulledBE=0 OccBE=0 OccEnt=0 AnimThr=0 DropPart=0 BiomeHits=0 LightHits=0 TextCull=0
+[STRESS] SnapFPS Balanced | Frames=1377 | Avg=344.5 FPS (2.90 ms) | 1%Low=118.0 FPS | CulledBE=22788 OccBE=1135602 OccEnt=189900 AnimThr=10334 DropPart=0 BiomeHits=0 LightHits=1326257 TextCull=0
+[STRESS] SnapFPS Potato   | Frames=1573 | Avg=388.8 FPS (2.57 ms) | 1%Low=123.6 FPS | CulledBE=182613 OccBE=1097777 OccEnt=205702 AnimThr=10335 DropPart=0 BiomeHits=0 LightHits=720464 TextCull=0
+[STRESS] Vanilla (No Opt) | Frames= 521 | Avg=130.3 FPS (7.67 ms) | 1%Low=66.6 FPS | CulledBE=0 OccBE=0 OccEnt=0 AnimThr=0 DropPart=0 BiomeHits=0 LightHits=0 TextCull=0
+[STRESS] SnapFPS Balanced | Frames=1491 | Avg=368.6 FPS (2.71 ms) | 1%Low=132.5 FPS | CulledBE=24228 OccBE=1207362 OccEnt=201900 AnimThr=10348 DropPart=0 BiomeHits=0 LightHits=1390377 TextCull=0
+[STRESS] SnapFPS Potato   | Frames=1605 | Avg=401.6 FPS (2.49 ms) | 1%Low=142.9 FPS | CulledBE=188790 OccBE=1134910 OccEnt=217000 AnimThr=10139 DropPart=0 BiomeHits=0 LightHits=721383 TextCull=0
+
+=== SNAPFPS CLIENT BENCHMARK SUMMARY ===
+Normal Scene (Open World): Vanilla = 388.7 FPS | SnapFPS Balanced = 432.8 FPS (Diff: +44.1 FPS, +11.3%)
+Stress Scene (Hidden Chests/Signs/Items + Far Mobs/Stands + Particles):
+  Vanilla (No Opt) : Avg = 127.1 FPS | 1% Low = 64.3 FPS
+  SnapFPS Balanced : Avg = 356.5 FPS | 1% Low = 125.3 FPS (Gain: +229.5 FPS / +180.6%)
+  SnapFPS Potato PC: Avg = 395.2 FPS | 1% Low = 133.2 FPS (Gain: +268.1 FPS / +211.0%)
+

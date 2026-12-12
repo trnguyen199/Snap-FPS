@@ -1,0 +1,32 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.snapfps.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "refmap": "snapfps.mixins.refmap.json",
+  "mixins": [
+    "EntityPushMixin",
+    "LivingEntityPushMixin"
+  ],
+  "client": [
+    "client.ArmorFeatureRendererMixin",
+    "client.BlockEntityRenderDispatcherMixin",
+    "client.ClientChunkCacheMixin",
+    "client.ClientLevelCacheMixin",
+    "client.EntityRenderDispatcherMixin",
+    "client.EntityRendererLabelMixin",
+    "client.FrustumAccessor",
+    "client.GuiMixin",
+    "client.HeldItemFeatureRendererMixin",
+    "client.LevelRendererLightMixin",
+    "client.LevelRendererMixin",
+    "client.LivingEntityAnimMixin",
+    "client.LivingEntityRendererMixin",
+    "client.MinecraftLifecycleMixin",
+    "client.ParticleEngineMixin",
+    "client.SoundEngineMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

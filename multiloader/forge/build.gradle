@@ -1,0 +1,51 @@
+plugins {
+    id 'net.minecraftforge.gradle' version '[7.0.3,8)'
+}
+
+base {
+    archivesName = "${mod_id}-forge-${release_label}"
+}
+
+minecraft {
+    mappings channel: 'official', version: project.minecraft_version
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+}
+
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:${project.forge_version}")
+}
+
+processResources {
+    var props = [
+            mod_id            : mod_id,
+            mod_name          : mod_name,
+            mod_version       : mod_version,
+            mod_description   : mod_description,
+            mod_license       : mod_license,
+            mod_author        : mod_author,
+            forge_mc_range    : forge_mc_range,
+            forge_version_range: forge_version_range,
+            forge_loader_range: forge_loader_range
+    ]
+    inputs.properties props
+    filesMatching('META-INF/mods.toml') {
+        expand props
+    }
+}
+
+jar {
+    manifest.attributes([
+            'Specification-Title'    : mod_id,
+            'Specification-Vendor'   : mod_author,
+            'Specification-Version'  : '1',
+            'Implementation-Title'   : project.name,
+            'Implementation-Version' : project.version,
+            'Implementation-Vendor'  : mod_author,
+            'MixinConfigs'           : "${mod_id}.mixins.json"
+    ])
+}

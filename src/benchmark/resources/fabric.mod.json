@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "snapfps_bench",
+  "version": "1.0.0",
+  "name": "SnapFPS Client Benchmark",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.snapfps.bench.SnapFpsClientBenchmark",
+      "com.snapfps.bench.SnapFpsShowcaseCapturer"
+    ]
+  },
+  "depends": {
+    "snapfps": "*"
+  }
+}

@@ -1,0 +1,31 @@
+name: Feature request
+description: Suggest an improvement or new feature for SnapFPS.
+title: "[Feature]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem or use case your idea would address.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Is your feature request related to a problem?
+      description: A clear description of the situation or limitation.
+      placeholder: "I often have to..."
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Describe the solution you would like
+      description: Explain the feature or behavior you would find useful.
+      placeholder: "I would like SnapFPS to..."
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any alternative approaches or workarounds you have considered.
+    validations:
+      required: false

@@ -1,0 +1,15 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="snapfps_test"
+version="1.0.0"
+displayName="SnapFPS NeoForge GameTests"
+
+[[dependencies.snapfps_test]]
+modId="snapfps"
+type="required"
+versionRange="[1.0.0,)"
+ordering="AFTER"
+side="BOTH"

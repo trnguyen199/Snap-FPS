@@ -1,0 +1,35 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+base {
+    archivesName = "${mod_id}-neoforge-${release_label}"
+}
+
+neoForge {
+    version = project.neoforge_version
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+processResources {
+    var props = [
+            mod_id           : mod_id,
+            mod_name         : mod_name,
+            mod_version      : mod_version,
+            mod_description  : mod_description,
+            mod_license      : mod_license,
+            mod_author       : mod_author,
+            neo_mc_range     : neo_mc_range,
+            neo_version_range: neo_version_range,
+            neo_loader_range : neo_loader_range
+    ]
+    inputs.properties props
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand props
+    }
+}

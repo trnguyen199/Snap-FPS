@@ -1,0 +1,70 @@
+name: Bug report
+description: Report a problem with SnapFPS.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before submitting, check whether this issue has already been reported.
+  - type: input
+    id: minecraft-version
+    attributes:
+      label: Minecraft version
+      description: Which Minecraft version are you using?
+      placeholder: "1.21.1"
+    validations:
+      required: true
+  - type: input
+    id: mod-version
+    attributes:
+      label: SnapFPS version
+      description: The version shown in your mods list or the downloaded JAR filename.
+      placeholder: "2.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: mod-loader
+    attributes:
+      label: Mod loader
+      options:
+        - Fabric
+        - Forge
+        - NeoForge
+        - Other (please specify below)
+    validations:
+      required: true
+  - type: input
+    id: loader-version
+    attributes:
+      label: Loader version
+      description: Include the Fabric Loader / Forge / NeoForge version.
+      placeholder: "Fabric Loader 0.16.10"
+    validations:
+      required: true
+  - type: textarea
+    id: other-mods
+    attributes:
+      label: Other installed mods
+      description: List the mods installed alongside SnapFPS, including versions. Mention whether the issue still happens without other mods if you have tested.
+      placeholder: "Fabric API 0.105.0+1.21.1, Sodium ..."
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: Explain what happened and include steps to reproduce it.
+      placeholder: |
+        1. Start a world...
+        2. Run...
+        3. Observe...
+    validations:
+      required: true
+  - type: input
+    id: crash-log
+    attributes:
+      label: Crash log or game log link
+      description: Upload to mclo.gs or Pastebin and paste the link here. Do not paste the full log into the issue.
+      placeholder: "https://mclo.gs/..."
+    validations:
+      required: true
