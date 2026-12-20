@@ -64,10 +64,41 @@ public final class ClothConfigScreenBuilder {
                 .setSaveConsumer(v -> { cfg.showFpsHudBackground = v; })
                 .build());
         general.addEntry(eb.startBooleanToggle(
+                        Text.translatable("config.snapfps.show_fps_in_hud"),
+                        cfg.showFpsInHud)
+                .setDefaultValue(true)
+                .setSaveConsumer(v -> { cfg.showFpsInHud = v; })
+                .build());
+        general.addEntry(eb.startBooleanToggle(
                         Text.translatable("config.snapfps.show_one_percent_low"),
                         cfg.showOnePercentLowInHud)
                 .setDefaultValue(true)
                 .setSaveConsumer(v -> { cfg.showOnePercentLowInHud = v; })
+                .build());
+        general.addEntry(eb.startBooleanToggle(
+                        Text.translatable("config.snapfps.show_frame_time"),
+                        cfg.showFrameTimeInHud)
+                .setDefaultValue(true)
+                .setSaveConsumer(v -> { cfg.showFrameTimeInHud = v; })
+                .build());
+        general.addEntry(eb.startIntSlider(
+                        Text.translatable("config.snapfps.hud_bg_opacity"),
+                        cfg.hudBackgroundOpacity, 0, 100)
+                .setDefaultValue(56)
+                .setSaveConsumer(v -> { cfg.hudBackgroundOpacity = v; })
+                .build());
+        general.addEntry(eb.startIntSlider(
+                        Text.translatable("config.snapfps.hud_scale_pct"),
+                        Math.round(cfg.hudScale * 100f), 75, 200)
+                .setDefaultValue(100)
+                .setSaveConsumer(v -> { cfg.hudScale = v / 100.0f; })
+                .build());
+        general.addEntry(eb.startSelector(
+                        Text.translatable("config.snapfps.hud_anchor"),
+                        new String[]{"TOP_RIGHT", "TOP_LEFT", "BOTTOM_RIGHT", "BOTTOM_LEFT", "CUSTOM"},
+                        cfg.hudAnchor)
+                .setDefaultValue("TOP_RIGHT")
+                .setSaveConsumer(v -> { cfg.hudAnchor = v; })
                 .build());
         general.addEntry(eb.startIntSlider(
                         Text.translatable("config.snapfps.fps_hud_interval"),
@@ -241,6 +272,46 @@ public final class ClothConfigScreenBuilder {
         cpuText.addEntry(eb.startBooleanToggle(Text.translatable("config.snapfps.disable_gui_blur"), cfg.disableGuiBackgroundBlur)
                 .setDefaultValue(false)
                 .setSaveConsumer(v -> { if (!presetChanged[0]) cfg.disableGuiBackgroundBlur = v; })
+                .build());
+        cpuText.addEntry(eb.startBooleanToggle(Text.translatable("config.snapfps.weather_opt"), cfg.enableWeatherOptimization)
+                .setDefaultValue(true)
+                .setSaveConsumer(v -> { if (!presetChanged[0]) cfg.enableWeatherOptimization = v; })
+                .build());
+        cpuText.addEntry(eb.startBooleanToggle(Text.translatable("config.snapfps.glint_cull"), cfg.enableDistantGlintCulling)
+                .setDefaultValue(true)
+                .setSaveConsumer(v -> { if (!presetChanged[0]) cfg.enableDistantGlintCulling = v; })
+                .build());
+        cpuText.addEntry(eb.startIntSlider(Text.translatable("config.snapfps.glint_cull_dist"), cfg.distantGlintCullDistance, 8, 64)
+                .setDefaultValue(24)
+                .setSaveConsumer(v -> { if (!presetChanged[0]) cfg.distantGlintCullDistance = v; })
+                .build());
+        cpuText.addEntry(eb.startBooleanToggle(Text.translatable("config.snapfps.detail_cull"), cfg.enableDistantDetailCulling)
+                .setDefaultValue(true)
+                .setSaveConsumer(v -> { if (!presetChanged[0]) cfg.enableDistantDetailCulling = v; })
+                .build());
+        cpuText.addEntry(eb.startIntSlider(Text.translatable("config.snapfps.detail_cull_dist"), cfg.distantDetailCullDistance, 12, 64)
+                .setDefaultValue(28)
+                .setSaveConsumer(v -> { if (!presetChanged[0]) cfg.distantDetailCullDistance = v; })
+                .build());
+        cpuText.addEntry(eb.startBooleanToggle(Text.translatable("config.snapfps.chunk_budget"), cfg.enableChunkUploadBudget)
+                .setDefaultValue(true)
+                .setSaveConsumer(v -> { if (!presetChanged[0]) cfg.enableChunkUploadBudget = v; })
+                .build());
+        cpuText.addEntry(eb.startIntSlider(Text.translatable("config.snapfps.chunk_budget_max"), cfg.maxChunkUploadsPerFrame, 4, 64)
+                .setDefaultValue(16)
+                .setSaveConsumer(v -> { if (!presetChanged[0]) cfg.maxChunkUploadsPerFrame = v; })
+                .build());
+        cpuText.addEntry(eb.startBooleanToggle(Text.translatable("config.snapfps.be_tick_throttle"), cfg.enableFarBlockEntityTickThrottle)
+                .setDefaultValue(true)
+                .setSaveConsumer(v -> { if (!presetChanged[0]) cfg.enableFarBlockEntityTickThrottle = v; })
+                .build());
+        cpuText.addEntry(eb.startBooleanToggle(Text.translatable("config.snapfps.cloud_opt"), cfg.enableCloudOptimization)
+                .setDefaultValue(true)
+                .setSaveConsumer(v -> { if (!presetChanged[0]) cfg.enableCloudOptimization = v; })
+                .build());
+        cpuText.addEntry(eb.startBooleanToggle(Text.translatable("config.snapfps.secondary_anim_skip"), cfg.enableSecondaryAnimSkip)
+                .setDefaultValue(true)
+                .setSaveConsumer(v -> { if (!presetChanged[0]) cfg.enableSecondaryAnimSkip = v; })
                 .build());
 
         // 4. Memory & Cache Cleanup

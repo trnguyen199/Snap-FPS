@@ -1,6 +1,8 @@
 package com.snapfps.bench;
 
 import com.snapfps.SnapFpsMod;
+import com.snapfps.client.gui.ConfigScreenFactory;
+import com.snapfps.client.gui.SnapFpsHudEditorScreen;
 import com.snapfps.core.SnapFpsConfig;
 import com.snapfps.core.SnapFpsPreset;
 import com.snapfps.core.SnapFpsRuntime;
@@ -15,6 +17,7 @@ import net.minecraft.block.entity.SignText;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.AccessibilityOnboardingScreen;
 import net.minecraft.client.gui.screen.TitleScreen;
+import net.minecraft.client.util.ScreenshotRecorder;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.entity.decoration.ArmorStandEntity;
@@ -59,6 +62,7 @@ public class SnapFpsClientBenchmark implements ClientModInitializer {
         BUILDING_STRESS,
         SETTLING_STRESS,
         STRESS_RUN,
+        CAPTURING_SHOWCASE,
         DONE
     }
 
@@ -95,6 +99,7 @@ public class SnapFpsClientBenchmark implements ClientModInitializer {
     private final List<Double> stressPotato1Pct = new ArrayList<>();
 
     private int stressOriginX, stressOriginY, stressOriginZ;
+    private int showcaseTick = 0;
 
     @Override
     public void onInitializeClient() {
@@ -201,8 +206,38 @@ public class SnapFpsClientBenchmark implements ClientModInitializer {
                 spawnStressParticles(mc);
                 runPhaseStep(mc, now, stressModes, false, () -> {
                     finishAndWriteReport(mc);
-                    stage = Stage.DONE;
+                    SnapFpsConfig cfg = SnapFpsConfig.get();
+                    cfg.applyPreset(SnapFpsPreset.BALANCED);
+                    cfg.showFpsHud = true;
+                    cfg.showFpsInHud = true;
+                    cfg.showOnePercentLowInHud = true;
+                    cfg.showFrameTimeInHud = true;
+                    cfg.hudScale = 1.15f;
+                    cfg.hudBackgroundOpacity = 70;
+                    cfg.clamp();
+                    mc.getToastManager().clear();
+                    mc.options.tutorialStep = net.minecraft.client.tutorial.TutorialStep.NONE;
+                    mc.setScreen(null);
+                    showcaseTick = 0;
+                    stage = Stage.CAPTURING_SHOWCASE;
                 });
+            }
+            case CAPTURING_SHOWCASE -> {
+                showcaseTick++;
+                if (showcaseTick == 15) {
+                    ScreenshotRecorder.saveScreenshot(mc.runDirectory, "snapfps_v21_hud_ingame.png", mc.getFramebuffer(), msg -> {});
+                    SnapFpsMod.LOGGER.info("[SnapFPS Benchmark] Saved screenshot snapfps_v21_hud_ingame.png");
+                    mc.setScreen(new SnapFpsHudEditorScreen(null));
+                } else if (showcaseTick == 30) {
+                    ScreenshotRecorder.saveScreenshot(mc.runDirectory, "snapfps_v21_hud_editor.png", mc.getFramebuffer(), msg -> {});
+                    SnapFpsMod.LOGGER.info("[SnapFPS Benchmark] Saved screenshot snapfps_v21_hud_editor.png");
+                    mc.setScreen(ConfigScreenFactory.create(null));
+                } else if (showcaseTick == 45) {
+                    ScreenshotRecorder.saveScreenshot(mc.runDirectory, "snapfps_v21_config_ui.png", mc.getFramebuffer(), msg -> {});
+                    SnapFpsMod.LOGGER.info("[SnapFPS Benchmark] Saved screenshot snapfps_v21_config_ui.png");
+                    mc.setScreen(null);
+                    stage = Stage.DONE;
+                }
             }
             case DONE -> mc.scheduleStop();
         }

@@ -117,14 +117,24 @@ public class SnapFpsFallbackConfigScreen extends Screen {
         y += 22;
 
         addDrawableChild(ButtonWidget.builder(
-                Text.literal("Top-Right FPS HUD: " + (cfg.showFpsHud ? "ON" : "OFF")
-                        + " | GUI Blur: " + (cfg.disableGuiBackgroundBlur ? "OFF" : "ON")),
-                btn -> { cfg.showFpsHud = !cfg.showFpsHud; SnapFpsConfig.save(); init(); })
-                .dimensions(cx - w / 2, y, w, h).build());
-        y += 26;
+                Text.literal("FPS HUD: " + (cfg.showFpsHud ? "ON (" + cfg.hudAnchor + ")" : "OFF")
+                        + " | Weather/Glint/Details: " + (cfg.enableWeatherOptimization && cfg.enableDistantGlintCulling ? "ON" : "OFF")),
+                btn -> {
+                    cfg.showFpsHud = !cfg.showFpsHud;
+                    SnapFpsConfig.save();
+                    init();
+                }).dimensions(cx - w / 2, y, w, h).build());
+        y += 24;
+
+        addDrawableChild(ButtonWidget.builder(Text.literal("Edit HUD Layout..."),
+                btn -> {
+                    if (this.client != null) {
+                        this.client.setScreen(new SnapFpsHudEditorScreen(this));
+                    }
+                }).dimensions(cx - 140, y, 136, h).build());
 
         addDrawableChild(ButtonWidget.builder(Text.translatable("gui.done"), btn -> close())
-                .dimensions(cx - 75, y, 150, h).build());
+                .dimensions(cx + 4, y, 136, h).build());
     }
 
     @Override

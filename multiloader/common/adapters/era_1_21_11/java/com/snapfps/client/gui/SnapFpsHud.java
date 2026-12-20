@@ -18,16 +18,9 @@ public final class SnapFpsHud {
 
     public static void render(GuiGraphics graphics) {
         SnapFpsConfig cfg = SnapFpsConfig.get();
-        if (!cfg.showFpsHud) {
-            return;
-        }
+        if (!cfg.showFpsHud) return;
         Minecraft mc = Minecraft.getInstance();
-        if (mc == null || mc.player == null || mc.options.hideGui) {
-            return;
-        }
-        if (mc.getDebugOverlay().showDebugScreen()) {
-            return;
-        }
+        if (mc == null || mc.player == null || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen() || mc.screen != null) return;
 
         long nowNanos = System.nanoTime();
         long intervalNanos = Math.max(100L, cfg.fpsHudUpdateIntervalMs) * 1_000_000L;
@@ -46,37 +39,75 @@ public final class SnapFpsHud {
             lastRefreshNanos = nowNanos;
         }
 
-        int fps = displayedFps;
-        int rgb = FpsTracker.colorForFps(fps);
+        String mainText = cfg.showFpsInHud ? (displayedFps + " FPS") : null;
+        String subText = buildSubLine(cfg);
+        if (mainText == null && subText == null) return;
+
+        int rgb = FpsTracker.colorForFps(displayedFps);
         int textColor = 0xFF000000 | rgb;
-
-        String fpsText = fps + " FPS";
-        String subText = cfg.showOnePercentLowInHud
-                ? String.format(Locale.ROOT, "1%% Low %d | %.1fms", displayedLowFps, displayedFrameMs)
-                : null;
-
-        int mainWidth = mc.font.width(fpsText);
+        int mainWidth = mainText != null ? mc.font.width(mainText) : 0;
         int subWidth = subText != null ? mc.font.width(subText) : 0;
         int textWidth = Math.max(mainWidth, subWidth);
-        int screenWidth = graphics.guiWidth();
 
         int padX = 6;
         int padY = 4;
         int lineH = mc.font.lineHeight;
-        int boxWidth = textWidth + padX * 2 + 2;
-        int boxHeight = (subText != null ? (lineH * 2 + 2) : lineH) + padY * 2;
-        int x = screenWidth - boxWidth - 8;
-        int y = 8;
+        int lines = (mainText != null ? 1 : 0) + (subText != null ? 1 : 0);
+        int baseW = textWidth + padX * 2 + 2;
+        int baseH = (lines == 2 ? (lineH * 2 + 2) : lineH) + padY * 2;
+        float scale = Math.max(0.75f, Math.min(2.0f, cfg.hudScale));
+        int boxW = Math.round(baseW * scale);
+        int boxH = Math.round(baseH * scale);
 
-        if (cfg.showFpsHudBackground) {
-            graphics.fill(x, y, x + boxWidth, y + boxHeight, 0x90101622);
-            graphics.fill(x + boxWidth - 2, y, x + boxWidth, y + boxHeight, textColor);
+        int screenW = graphics.guiWidth();
+        int screenH = graphics.guiHeight();
+        int margin = 8;
+        int x;
+        int y;
+        String anchor = cfg.hudAnchor != null ? cfg.hudAnchor : "TOP_RIGHT";
+        if ("TOP_LEFT".equals(anchor)) {
+            x = margin; y = margin;
+        } else if ("BOTTOM_LEFT".equals(anchor)) {
+            x = margin; y = Math.max(margin, screenH - boxH - margin);
+        } else if ("BOTTOM_RIGHT".equals(anchor)) {
+            x = Math.max(margin, screenW - boxW - margin); y = Math.max(margin, screenH - boxH - margin);
+        } else if ("CUSTOM".equals(anchor)) {
+            x = Math.round(Math.max(0.0f, Math.min(1.0f, cfg.hudCustomX)) * Math.max(1, screenW - boxW));
+            y = Math.round(Math.max(0.0f, Math.min(1.0f, cfg.hudCustomY)) * Math.max(1, screenH - boxH));
+        } else {
+            x = Math.max(margin, screenW - boxW - margin); y = margin;
         }
 
-        graphics.drawString(mc.font, fpsText, x + padX, y + padY, textColor, true);
-
+        graphics.pose().pushMatrix();
+        graphics.pose().translate((float) x, (float) y);
+        graphics.pose().scale(scale, scale);
+        if (cfg.showFpsHudBackground && cfg.hudBackgroundOpacity > 0) {
+            int alpha = Math.max(0, Math.min(255, Math.round(cfg.hudBackgroundOpacity * 2.55f)));
+            int bgColor = (alpha << 24) | 0x00101622;
+            graphics.fill( 0, 0, baseW, baseH, bgColor);
+            graphics.fill( baseW - 2, 0, baseW, baseH, textColor);
+        }
+        int lineY = padY;
+        if (mainText != null) {
+            graphics.drawString(mc.font, mainText, padX, lineY, textColor, true);
+            lineY += lineH + 2;
+        }
         if (subText != null) {
-            graphics.drawString(mc.font, subText, x + padX, y + padY + lineH + 2, 0xFFCBD5E1, true);
+            graphics.drawString(mc.font, subText, padX, lineY, 0xFFCBD5E1, true);
         }
+        graphics.pose().popMatrix();
+    }
+
+    private static String buildSubLine(SnapFpsConfig cfg) {
+        if (cfg.showOnePercentLowInHud && cfg.showFrameTimeInHud) {
+            return String.format(Locale.ROOT, "1%% Low %d | %.1fms", displayedLowFps, displayedFrameMs);
+        }
+        if (cfg.showOnePercentLowInHud) {
+            return "1% Low " + displayedLowFps;
+        }
+        if (cfg.showFrameTimeInHud) {
+            return String.format(Locale.ROOT, "%.1fms", displayedFrameMs);
+        }
+        return null;
     }
 }

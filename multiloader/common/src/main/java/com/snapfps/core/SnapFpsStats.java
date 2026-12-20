@@ -30,6 +30,14 @@ public final class SnapFpsStats {
     public final AtomicLong culledSignTexts = new AtomicLong();
     public final AtomicLong culledNametags = new AtomicLong();
 
+    // v2.1.0 Render, Weather, Glint, Detail, Chunk & BE Tick stats
+    public final AtomicLong throttledWeatherFrames = new AtomicLong();
+    public final AtomicLong culledDistantGlints = new AtomicLong();
+    public final AtomicLong culledDistantDetails = new AtomicLong();
+    public final AtomicLong cappedChunkUploads = new AtomicLong();
+    public final AtomicLong throttledBlockEntityTicks = new AtomicLong();
+    public final AtomicLong skippedCloudFrames = new AtomicLong();
+
     public final AtomicLong cleanupEvents = new AtomicLong();
 
     private SnapFpsStats() {}
@@ -56,6 +64,12 @@ public final class SnapFpsStats {
         skippedClientPushChecks.set(0);
         culledSignTexts.set(0);
         culledNametags.set(0);
+        throttledWeatherFrames.set(0);
+        culledDistantGlints.set(0);
+        culledDistantDetails.set(0);
+        cappedChunkUploads.set(0);
+        throttledBlockEntityTicks.set(0);
+        skippedCloudFrames.set(0);
         cleanupEvents.set(0);
     }
 }

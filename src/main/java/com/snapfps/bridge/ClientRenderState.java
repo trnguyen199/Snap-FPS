@@ -19,6 +19,8 @@ public final class ClientRenderState {
     private static volatile String lastDimensionKey = "";
     private static volatile Runnable particleClearHook;
     private static volatile Runnable soundStopAllHook;
+    private static final ThreadLocal<Boolean> SKIP_DISTANT_GLINT = ThreadLocal.withInitial(() -> Boolean.FALSE);
+    private static final ThreadLocal<Boolean> SKIP_BANNER_PATTERNS = ThreadLocal.withInitial(() -> Boolean.FALSE);
 
     static {
         SnapFpsRuntime.get().memoryCleanup.registerGlobalClearHook(() -> {
@@ -70,6 +72,22 @@ public final class ClientRenderState {
 
     public static void setSoundStopAllHook(Runnable hook) {
         soundStopAllHook = hook;
+    }
+
+    public static void setSkipDistantGlint(boolean skip) {
+        SKIP_DISTANT_GLINT.set(skip);
+    }
+
+    public static boolean isSkipDistantGlint() {
+        return Boolean.TRUE.equals(SKIP_DISTANT_GLINT.get());
+    }
+
+    public static void setSkipBannerPatterns(boolean skip) {
+        SKIP_BANNER_PATTERNS.set(skip);
+    }
+
+    public static boolean isSkipBannerPatterns() {
+        return Boolean.TRUE.equals(SKIP_BANNER_PATTERNS.get());
     }
 
     public static void onWorldJoined(ClientWorld world) {

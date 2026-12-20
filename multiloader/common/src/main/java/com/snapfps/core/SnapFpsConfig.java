@@ -85,19 +85,42 @@ public class SnapFpsConfig {
     public int unfocusedMaxFps = 15;
     public boolean disableGuiBackgroundBlur = false;
 
+    // --- v2.1.0 High-Impact GPU/CPU & 1% Low Optimizations ---
+    public boolean enableWeatherOptimization = true;
+    public boolean disableWeatherOnLowFps = false;
+    public boolean enableDistantGlintCulling = true;
+    public int distantGlintCullDistance = 24;
+    public boolean enableDistantDetailCulling = true;
+    public int distantDetailCullDistance = 28;
+    public boolean enableChunkUploadBudget = true;
+    public int maxChunkUploadsPerFrame = 16;
+    public boolean enableFarBlockEntityTickThrottle = true;
+    public int blockEntityTickThrottleDistance = 32;
+    public boolean enableCloudOptimization = true;
+    public boolean disableCloudsOnPotato = false;
+    public boolean enableSecondaryAnimSkip = true;
+    public int secondaryAnimSkipDistance = 32;
+
     // --- Module 4: Memory & Cache Cleanup ---
     public boolean enableDimensionSwitchCleanup = true;
     public boolean enableFastWorldExitCleanup = true;
     public boolean enableChunkUnloadCacheCleanup = true;
     public boolean enableGcHintOnWorldChange = false;
 
-    // --- Module 5: Compatibility Guard & HUD ---
+    // --- Module 5: Compatibility Guard & Customizable HUD ---
     public boolean enableModCompatibilityGuard = true;
     public boolean showStatsToastOnPresetSwitch = true;
     public boolean showFpsHud = true;
     public boolean showFpsHudBackground = true;
+    public int hudBackgroundOpacity = 56;
+    public boolean showFpsInHud = true;
     public boolean showOnePercentLowInHud = true;
+    public boolean showFrameTimeInHud = true;
     public int fpsHudUpdateIntervalMs = 400;
+    public String hudAnchor = "TOP_RIGHT"; // TOP_RIGHT, TOP_LEFT, BOTTOM_RIGHT, BOTTOM_LEFT, CUSTOM
+    public float hudCustomX = 0.92f;
+    public float hudCustomY = 0.04f;
+    public float hudScale = 1.0f;
 
     public static SnapFpsConfig get() {
         return instance;
@@ -200,6 +223,36 @@ public class SnapFpsConfig {
                 unfocusedMaxFps = 15;
                 disableGuiBackgroundBlur = false;
 
+                enableWeatherOptimization = true;
+                disableWeatherOnLowFps = false;
+                enableDistantGlintCulling = true;
+                distantGlintCullDistance = 24;
+                enableDistantDetailCulling = true;
+                distantDetailCullDistance = 28;
+                enableChunkUploadBudget = true;
+                maxChunkUploadsPerFrame = 16;
+                enableFarBlockEntityTickThrottle = true;
+                blockEntityTickThrottleDistance = 32;
+                enableCloudOptimization = true;
+                disableCloudsOnPotato = false;
+                enableSecondaryAnimSkip = true;
+                secondaryAnimSkipDistance = 32;
+
+                enableWeatherOptimization = true;
+                disableWeatherOnLowFps = false;
+                enableDistantGlintCulling = true;
+                distantGlintCullDistance = 32;
+                enableDistantDetailCulling = true;
+                distantDetailCullDistance = 36;
+                enableChunkUploadBudget = true;
+                maxChunkUploadsPerFrame = 24;
+                enableFarBlockEntityTickThrottle = true;
+                blockEntityTickThrottleDistance = 40;
+                enableCloudOptimization = false;
+                disableCloudsOnPotato = false;
+                enableSecondaryAnimSkip = true;
+                secondaryAnimSkipDistance = 40;
+
                 enableDimensionSwitchCleanup = true;
                 enableFastWorldExitCleanup = true;
                 enableChunkUnloadCacheCleanup = true;
@@ -257,6 +310,36 @@ public class SnapFpsConfig {
                 enableUnfocusedFpsLimit = true;
                 unfocusedMaxFps = 15;
                 disableGuiBackgroundBlur = false;
+
+                enableWeatherOptimization = true;
+                disableWeatherOnLowFps = false;
+                enableDistantGlintCulling = true;
+                distantGlintCullDistance = 24;
+                enableDistantDetailCulling = true;
+                distantDetailCullDistance = 28;
+                enableChunkUploadBudget = true;
+                maxChunkUploadsPerFrame = 16;
+                enableFarBlockEntityTickThrottle = true;
+                blockEntityTickThrottleDistance = 32;
+                enableCloudOptimization = true;
+                disableCloudsOnPotato = false;
+                enableSecondaryAnimSkip = true;
+                secondaryAnimSkipDistance = 32;
+
+                enableWeatherOptimization = true;
+                disableWeatherOnLowFps = false;
+                enableDistantGlintCulling = true;
+                distantGlintCullDistance = 32;
+                enableDistantDetailCulling = true;
+                distantDetailCullDistance = 36;
+                enableChunkUploadBudget = true;
+                maxChunkUploadsPerFrame = 24;
+                enableFarBlockEntityTickThrottle = true;
+                blockEntityTickThrottleDistance = 40;
+                enableCloudOptimization = false;
+                disableCloudsOnPotato = false;
+                enableSecondaryAnimSkip = true;
+                secondaryAnimSkipDistance = 40;
 
                 enableDimensionSwitchCleanup = true;
                 enableFastWorldExitCleanup = true;
@@ -316,6 +399,21 @@ public class SnapFpsConfig {
                 unfocusedMaxFps = 10;
                 disableGuiBackgroundBlur = true;
 
+                enableWeatherOptimization = true;
+                disableWeatherOnLowFps = true;
+                enableDistantGlintCulling = true;
+                distantGlintCullDistance = 16;
+                enableDistantDetailCulling = true;
+                distantDetailCullDistance = 20;
+                enableChunkUploadBudget = true;
+                maxChunkUploadsPerFrame = 8;
+                enableFarBlockEntityTickThrottle = true;
+                blockEntityTickThrottleDistance = 24;
+                enableCloudOptimization = true;
+                disableCloudsOnPotato = true;
+                enableSecondaryAnimSkip = true;
+                secondaryAnimSkipDistance = 24;
+
                 enableDimensionSwitchCleanup = true;
                 enableFastWorldExitCleanup = true;
                 enableChunkUnloadCacheCleanup = true;
@@ -356,6 +454,22 @@ public class SnapFpsConfig {
         signTextCullDistance = clampInt(signTextCullDistance, 8, 64);
         nametagCullDistance = clampInt(nametagCullDistance, 8, 64);
         unfocusedMaxFps = clampInt(unfocusedMaxFps, 5, 60);
+
+        distantGlintCullDistance = clampInt(distantGlintCullDistance, 8, 64);
+        distantDetailCullDistance = clampInt(distantDetailCullDistance, 12, 64);
+        maxChunkUploadsPerFrame = clampInt(maxChunkUploadsPerFrame, 4, 64);
+        blockEntityTickThrottleDistance = clampInt(blockEntityTickThrottleDistance, 16, 64);
+        secondaryAnimSkipDistance = clampInt(secondaryAnimSkipDistance, 16, 64);
+
+        hudBackgroundOpacity = clampInt(hudBackgroundOpacity, 0, 100);
+        if (hudScale < 0.75f) hudScale = 0.75f;
+        if (hudScale > 2.0f) hudScale = 2.0f;
+        if (hudCustomX < 0.0f) hudCustomX = 0.0f;
+        if (hudCustomX > 1.0f) hudCustomX = 1.0f;
+        if (hudCustomY < 0.0f) hudCustomY = 0.0f;
+        if (hudCustomY > 1.0f) hudCustomY = 1.0f;
+        if (hudAnchor == null || hudAnchor.isEmpty()) hudAnchor = "TOP_RIGHT";
+
         fpsHudUpdateIntervalMs = clampInt(fpsHudUpdateIntervalMs, 100, 2000);
     }
 

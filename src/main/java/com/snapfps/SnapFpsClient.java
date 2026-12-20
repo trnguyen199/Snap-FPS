@@ -3,6 +3,7 @@ package com.snapfps;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.snapfps.client.gui.ConfigScreenFactory;
 import com.snapfps.client.gui.SnapFpsHud;
+import com.snapfps.client.gui.SnapFpsHudEditorScreen;
 import com.snapfps.compat.ModCompatDetector;
 import com.snapfps.core.ModCompatState;
 import com.snapfps.core.SnapFpsConfig;
@@ -30,6 +31,12 @@ public class SnapFpsClient implements ClientModInitializer {
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) ->
                 dispatcher.register(ClientCommandManager.literal("snapfps")
                         .then(ClientCommandManager.literal("hud")
+                                .then(ClientCommandManager.literal("edit")
+                                        .executes(ctx -> {
+                                            MinecraftClient mc = MinecraftClient.getInstance();
+                                            mc.send(() -> mc.setScreen(new SnapFpsHudEditorScreen(mc.currentScreen)));
+                                            return 1;
+                                        }))
                                 .executes(ctx -> {
                                     SnapFpsConfig cfg = SnapFpsConfig.get();
                                     cfg.showFpsHud = !cfg.showFpsHud;
@@ -64,7 +71,7 @@ public class SnapFpsClient implements ClientModInitializer {
                                     double frameMs = rt.fpsTracker.getAverageFrameTimeMs();
                                     ctx.getSource().sendFeedback(Text.literal(String.format(
                                             java.util.Locale.ROOT,
-                                            "[SnapFPS v2] Preset=%s Scale=%.2f | Avg=%d FPS (1%%Low=%d, %.1fms) | Compat=[%s] | CulledBE=%d OccBE=%d | CulledEnt=%d OccEnt=%d | Shadows=%d ItemCap=%d Feat=%d | Anim=%d | Particles=%d FarP=%d | DedupSnd=%d | Cache=%d/%d | Push=%d Text=%d Blur=%d",
+                                            "[SnapFPS v2.1] Preset=%s Scale=%.2f | Avg=%d FPS (1%%Low=%d, %.1fms) | Compat=[%s] | CulledBE=%d OccBE=%d | CulledEnt=%d OccEnt=%d | Shadows=%d ItemCap=%d Feat=%d Glint=%d Detail=%d | Anim=%d BETick=%d | Particles=%d FarP=%d | DedupSnd=%d | Cache=%d/%d | Push=%d Text=%d Blur=%d Weather=%d Clouds=%d Chunks=%d",
                                             SnapFpsConfig.get().preset.id(),
                                             rt.dynamicQuality.getScale(SnapFpsConfig.get()),
                                             fps,
@@ -78,7 +85,10 @@ public class SnapFpsClient implements ClientModInitializer {
                                             s.culledEntityShadows.get(),
                                             s.culledItemClusters.get(),
                                             s.culledDistantFeatures.get(),
+                                            s.culledDistantGlints.get(),
+                                            s.culledDistantDetails.get(),
                                             s.throttledAnimations.get(),
+                                            s.throttledBlockEntityTicks.get(),
                                             s.droppedParticles.get(),
                                             s.culledFarParticles.get(),
                                             s.deduplicatedSounds.get(),
@@ -86,7 +96,10 @@ public class SnapFpsClient implements ClientModInitializer {
                                             s.lightCacheHits.get(),
                                             s.skippedClientPushChecks.get(),
                                             s.culledSignTexts.get() + s.culledNametags.get(),
-                                            s.blockedGuiBlurFrames.get())));
+                                            s.blockedGuiBlurFrames.get(),
+                                            s.throttledWeatherFrames.get(),
+                                            s.skippedCloudFrames.get(),
+                                            s.cappedChunkUploads.get())));
                                     return 1;
                                 }))
                         .then(ClientCommandManager.literal("cleanup")

@@ -25,7 +25,7 @@ public abstract class LivingEntityAnimMixin {
             return;
         }
         SnapFpsConfig cfg = SnapFpsConfig.get();
-        if (!cfg.enableFarAnimationThrottle) {
+        if (!cfg.enableFarAnimationThrottle && !cfg.enableSecondaryAnimSkip) {
             return;
         }
         Minecraft mc = Minecraft.getInstance();
@@ -40,6 +40,12 @@ public abstract class LivingEntityAnimMixin {
         double distSq = CullingMath.squaredDistance(
                 camPos.x, camPos.y, camPos.z,
                 self.getX(), self.getY() + self.getBbHeight() * 0.5, self.getZ());
+        if (cfg.enableSecondaryAnimSkip && distSq > (double) cfg.secondaryAnimSkipDistance * cfg.secondaryAnimSkipDistance) {
+            SnapFpsStats.get().throttledAnimations.incrementAndGet();
+            ci.cancel();
+            return;
+        }
+        if (!cfg.enableFarAnimationThrottle) { return; }
 
         Vector3fc look = camera.forwardVector();
         boolean inViewCone = CullingMath.isWithinViewCone(
@@ -54,3 +60,4 @@ public abstract class LivingEntityAnimMixin {
         }
     }
 }
+

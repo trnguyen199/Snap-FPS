@@ -314,4 +314,40 @@ public class SnapFpsGameTests implements FabricGameTest {
         rt.itemClusterLimiter.clear();
         context.complete();
     }
+
+    @GameTest(templateName = EMPTY_STRUCTURE)
+    public void testV21OptimizationsAndHudConfig(TestContext context) {
+        SnapFpsConfig cfg = new SnapFpsConfig();
+        cfg.applyPreset(SnapFpsPreset.BALANCED);
+        context.assertTrue(cfg.enableWeatherOptimization, "Weather optimization should be enabled in BALANCED");
+        context.assertTrue(cfg.enableDistantGlintCulling, "Distant glint culling should be enabled in BALANCED");
+        context.assertTrue(cfg.enableDistantDetailCulling, "Distant detail culling should be enabled in BALANCED");
+        context.assertTrue(cfg.enableChunkUploadBudget, "Chunk upload budget should be enabled in BALANCED");
+        context.assertTrue(cfg.enableFarBlockEntityTickThrottle, "Far BE tick throttle should be enabled in BALANCED");
+
+        cfg.applyPreset(SnapFpsPreset.POTATO);
+        context.assertTrue(cfg.disableWeatherOnLowFps, "POTATO should disable weather on low FPS");
+        context.assertTrue(cfg.disableCloudsOnPotato, "POTATO should disable clouds");
+        context.assertTrue(cfg.enableSecondaryAnimSkip, "POTATO should enable secondary anim skip");
+
+        cfg.hudCustomX = 5.0f;
+        cfg.hudCustomY = -1.0f;
+        cfg.hudScale = 9.0f;
+        cfg.hudBackgroundOpacity = 200;
+        cfg.clamp();
+        context.assertTrue(cfg.hudCustomX <= 1.0f && cfg.hudCustomY >= 0.0f, "HUD custom position must clamp to [0,1]");
+        context.assertTrue(cfg.hudScale <= 2.0f, "HUD scale must clamp to <= 2.0");
+        context.assertTrue(cfg.hudBackgroundOpacity == 100, "HUD opacity must clamp to <= 100");
+
+        SnapFpsStats stats = SnapFpsStats.get();
+        stats.throttledWeatherFrames.incrementAndGet();
+        stats.culledDistantGlints.incrementAndGet();
+        stats.culledDistantDetails.incrementAndGet();
+        stats.cappedChunkUploads.incrementAndGet();
+        stats.throttledBlockEntityTicks.incrementAndGet();
+        stats.skippedCloudFrames.incrementAndGet();
+        stats.reset();
+        context.assertTrue(stats.throttledWeatherFrames.get() == 0, "v2.1 stats must reset cleanly");
+        context.complete();
+    }
 }

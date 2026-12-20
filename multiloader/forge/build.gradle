@@ -10,6 +10,11 @@ minecraft {
     mappings channel: 'official', version: project.minecraft_version
 }
 
+if (project.era.toString() == 'era_1_16_5') {
+    sourceSets.main.java.exclude('com/snapfps/SnapFpsForge.java')
+    sourceSets.main.java.srcDir('src/era_1_16_5/java')
+}
+
 repositories {
     minecraft.mavenizer(it)
     maven fg.forgeMaven

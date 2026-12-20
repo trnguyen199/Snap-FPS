@@ -104,9 +104,37 @@ public class SnapFpsFallbackConfigScreen extends Screen {
         y += 22;
 
         addRenderableWidget(Button.builder(
-                Component.literal("Top-Right FPS HUD: " + (cfg.showFpsHud ? "ON" : "OFF")),
-                btn -> { cfg.showFpsHud = !cfg.showFpsHud; SnapFpsConfig.save(); init(); })
-                .bounds(cx - w / 2, y, w, h).build());
+                Component.literal("HUD: " + (cfg.showFpsHud ? "ON" : "OFF") + " [" + cfg.hudAnchor + "]"),
+                btn -> {
+                    if (!cfg.showFpsHud) {
+                        cfg.showFpsHud = true;
+                    } else if ("TOP_RIGHT".equals(cfg.hudAnchor)) {
+                        cfg.hudAnchor = "TOP_LEFT";
+                    } else if ("TOP_LEFT".equals(cfg.hudAnchor)) {
+                        cfg.hudAnchor = "BOTTOM_LEFT";
+                    } else if ("BOTTOM_LEFT".equals(cfg.hudAnchor)) {
+                        cfg.hudAnchor = "BOTTOM_RIGHT";
+                    } else {
+                        cfg.hudAnchor = "TOP_RIGHT";
+                        cfg.showFpsHud = false;
+                    }
+                    SnapFpsConfig.save(); init();
+                })
+                .bounds(cx - w / 2, y, 165, h).build());
+        addRenderableWidget(Button.builder(
+                Component.literal("Scale " + String.format(java.util.Locale.ROOT, "%.2fx", cfg.hudScale)),
+                btn -> {
+                    cfg.hudScale = cfg.hudScale >= 1.75f ? 0.75f : Math.round((cfg.hudScale + 0.25f) * 100f) / 100f;
+                    SnapFpsConfig.save(); init();
+                })
+                .bounds(cx - w / 2 + 168, y, 56, h).build());
+        addRenderableWidget(Button.builder(
+                Component.literal("Op " + cfg.hudBackgroundOpacity + "%"),
+                btn -> {
+                    cfg.hudBackgroundOpacity = cfg.hudBackgroundOpacity >= 100 ? 0 : cfg.hudBackgroundOpacity + 25;
+                    SnapFpsConfig.save(); init();
+                })
+                .bounds(cx - w / 2 + 227, y, 53, h).build());
         y += 26;
 
         addRenderableWidget(Button.builder(Component.translatable("gui.done"), btn -> onClose())
@@ -127,3 +155,4 @@ public class SnapFpsFallbackConfigScreen extends Screen {
         }
     }
 }
+
